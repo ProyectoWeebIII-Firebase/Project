@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Acceso Administrativo | Barbería ITI-621</title>
+    <link rel="stylesheet" href="./src/styles/integrante1.css" />
+  </head>
+  <body class="private-entry">
+    <main class="entry-card">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <p class="eyebrow">Barbería ITI-621</p>
+      <h1>Abriendo el panel administrativo</h1>
+      <p>Un momento, estamos verificando tu sesión.</p>
+      <a class="button" href="./src/pages/login.html">Ir al acceso del Dueño</a>
+    </main>
+    <script type="module">
+      import { onAuthStateChanged } from "firebase/auth";
+      import { auth } from "./src/config/firebase.js";
+
+      onAuthStateChanged(
+        auth,
+        (user) => {
+          window.location.replace(user ? "/src/pages/dashboard.html" : "/src/pages/login.html");
+        },
+        () => {
+          window.location.replace("/src/pages/login.html");
+        }
+      );
+    </script>
+  </body>
+</html>

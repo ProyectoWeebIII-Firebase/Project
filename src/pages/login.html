@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceso | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+  </head>
+  <body>
+    <main class="auth-layout">
+      <aside class="auth-aside">
+        <a class="brand" href="../../index.html"><span class="brand-mark">B</span> Barbería ITI-621</a>
+        <div>
+          <p class="eyebrow">Acceso privado · Dueño / Jefe</p>
+          <h2>Tu barbería, bajo control.</h2>
+          <p>Ingresá al panel administrativo para registrar servicios, revisar las finanzas y ordenar los pagos del equipo.</p>
+        </div>
+        <small>Panel Barbería · Proyecto ITI-621</small>
+      </aside>
+      <section class="auth-main">
+        <div class="auth-card login-card" data-tilt>
+          <p class="eyebrow">Panel Administrativo</p>
+          <h1 id="form-title">Acceso del Dueño</h1>
+          <p id="form-description">Usá tu correo y contraseña o continuá con Google. Este espacio es exclusivo para administración.</p>
+          <div class="alert" data-alert hidden role="status"></div>
+          <form id="login-form" class="form-grid">
+            <div class="field"><label for="login-email">Tu correo</label><input id="login-email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="login-password">Tu contraseña</label><input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="6" /></div>
+            <button class="button field--wide" type="submit">Entrar</button>
+          </form>
+          <form id="register-form" class="form-grid" hidden>
+            <div class="field"><label for="register-name">Nombre</label><input id="register-name" name="nombre" autocomplete="name" required /></div>
+            <div class="field"><label for="register-email">Correo electrónico</label><input id="register-email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="register-password">Contraseña</label><input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="6" /></div>
+            <button class="button field--wide" type="submit">Crear mi cuenta</button>
+          </form>
+          <div class="auth-separator">o también podés</div>
+          <button class="button button--secondary" id="google-login" type="button">Continuar con Google</button>
+          <p class="auth-registration"><span id="switch-copy">¿Todavía no tenés cuenta de Dueño?</span> <button class="link-button" id="switch-form" type="button">Crear cuenta administrativa</button></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./login.js"></script>
+  </body>
+</html>

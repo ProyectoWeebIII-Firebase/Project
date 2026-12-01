@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servicios y Precios | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+  </head>
+  <body>
+    <div class="private-app">
+      <header class="admin-topbar">
+        <button class="hamburger-button" id="sidebar-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="topbar-brand" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a>
+        <div class="topbar-actions"><span class="topbar-user" data-user-name></span><button class="topbar-logout" data-logout type="button">Cerrar sesión</button></div>
+      </header>
+
+      <aside class="sidebar" id="admin-sidebar" aria-hidden="true">
+        <div class="sidebar-heading"><a class="brand brand--light" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a><button class="sidebar-close" data-sidebar-close type="button" aria-label="Cerrar menú">×</button></div>
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <span class="sidebar-label">Mis módulos</span>
+          <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="./transacciones.html#registrar">Registrar Servicio</a>
+          <a class="sidebar-link" href="./transacciones.html#historial">Historial de Servicios</a>
+          <a class="sidebar-link" href="./dashboard.html#finanzas">Finanzas y Ganancias</a>
+          <a class="sidebar-link" href="./dashboard.html#pagos">Pagos a Barberos</a>
+          <a class="sidebar-link is-active" aria-current="page" href="./mantenimientoServicios.html">Servicios y Precios</a>
+          <span class="sidebar-label">Módulos del equipo</span>
+          <a class="sidebar-link" href="./mantenimientoBarberos%20(2).html">Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoMateriales%20(2).html">Materiales</a>
+          <a class="sidebar-link" href="./mantenimientoProveedores%20(3).html">Proveedores</a>
+          <a class="sidebar-link" href="./perfil%20(3).html">Perfil</a>
+          <a class="sidebar-link" href="./about%20(3).html">Acerca de</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><img data-user-photo alt="" hidden /><span class="sidebar-avatar" data-user-initial hidden aria-hidden="true"></span><span data-user-name></span><small>Dueño / Jefe</small></div></div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+      <main class="admin-content">
+        <div class="page-shell">
+          <div class="page-heading">
+            <div><p class="eyebrow">Catálogo de caja</p><h1>Servicios y Precios</h1><p>Administrá lo que ofrecés, cuánto cuesta y qué aparece al registrar un servicio.</p></div>
+          </div>
+          <div class="alert" data-alert hidden role="status"></div>
+          <section id="services-section" class="card">
+            <div class="section-title-row">
+              <div><p class="eyebrow">Catálogo</p><h2>Mis servicios publicados</h2><p class="field-hint">Los precios quedan guardados en Firestore y se aplican a nuevas atenciones.</p></div>
+            </div>
+            <form id="service-form" class="form-grid">
+              <input type="hidden" name="id" />
+              <div class="field"><label for="service-name">Nombre del servicio o combo</label><input id="service-name" name="nombre" required placeholder="Nombre del servicio" /></div>
+              <div class="field"><label for="service-price">Precio exacto (₡)</label><input id="service-price" name="precio" type="number" min="0.01" step="0.01" required placeholder="Precio en colones" /></div>
+              <div class="field"><label for="service-category">Categoría</label><input id="service-category" name="categoria" placeholder="Categoría (opcional)" /></div>
+              <div class="field"><label for="service-duration">Duración (minutos)</label><input id="service-duration" name="duracionMin" type="number" min="1" step="1" value="30" required /></div>
+              <div class="field"><label for="service-state">Publicación en caja</label><select id="service-state" name="estado"><option value="activo">Publicado y disponible</option><option value="inactivo">Oculto de caja</option></select></div>
+              <div class="field field--wide"><label for="service-description">Descripción (opcional)</label><textarea id="service-description" name="descripcion"></textarea></div>
+              <div class="form-actions field--wide"><button class="button" type="submit">Guardar servicio</button><button class="button button--secondary" id="cancel-edit" type="button" hidden>Cancelar edición</button></div>
+            </form>
+            <details class="catalog-queries">
+              <summary>Consultas del catálogo</summary>
+              <div class="catalog-queries__grid">
+                <form id="category-filter" class="form-grid">
+                  <div class="field field--wide"><label for="category-query">Buscar por categoría exacta</label><input id="category-query" name="categoria" required /></div>
+                  <button class="button button--secondary field--wide" type="submit">Consultar categoría</button>
+                </form>
+                <form id="price-filter" class="form-grid">
+                  <div class="field"><label for="price-min">Precio mínimo (₡)</label><input id="price-min" name="precioMin" type="number" min="0" step="0.01" required /></div>
+                  <div class="field"><label for="price-max">Precio máximo (₡)</label><input id="price-max" name="precioMax" type="number" min="0" step="0.01" required /></div>
+                  <button class="button button--secondary field--wide" type="submit">Consultar rango de precios</button>
+                </form>
+              </div>
+              <button id="clear-filter" class="button button--secondary button--small" type="button">Mostrar todo el catálogo</button>
+            </details>
+            <div class="table-wrap" id="services-list"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./mantenimientoServicios.js"></script>
+  </body>
+</html>
