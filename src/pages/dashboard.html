@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+  </head>
+  <body>
+    <div class="private-app">
+      <header class="admin-topbar">
+        <button class="hamburger-button" id="sidebar-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="topbar-brand" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a>
+        <div class="topbar-actions"><span class="topbar-user" data-user-name></span><button class="topbar-logout" data-logout type="button">Cerrar sesión</button></div>
+      </header>
+
+      <aside class="sidebar" id="admin-sidebar" aria-hidden="true">
+        <div class="sidebar-heading"><a class="brand brand--light" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a><button class="sidebar-close" data-sidebar-close type="button" aria-label="Cerrar menú">×</button></div>
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <span class="sidebar-label">Mis módulos</span>
+          <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="./transacciones.html#registrar">Registrar Servicio</a>
+          <a class="sidebar-link" href="./transacciones.html#historial">Historial de Servicios</a>
+          <a class="sidebar-link" href="./dashboard.html#finanzas">Finanzas y Ganancias</a>
+          <a class="sidebar-link" href="./dashboard.html#pagos">Pagos a Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoServicios.html">Servicios y Precios</a>
+          <span class="sidebar-label">Módulos del equipo</span>
+          <a class="sidebar-link" href="./mantenimientoBarberos%20(2).html">Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoMateriales%20(2).html">Materiales</a>
+          <a class="sidebar-link" href="./mantenimientoProveedores%20(3).html">Proveedores</a>
+          <a class="sidebar-link" href="./perfil%20(3).html">Perfil</a>
+          <a class="sidebar-link" href="./about%20(3).html">Acerca de</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><img data-user-photo alt="" hidden /><span class="sidebar-avatar" data-user-initial hidden aria-hidden="true"></span><span data-user-name></span><small>Dueño / Jefe</small></div></div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+      <main class="admin-content">
+        <div class="page-shell">
+          <div class="page-heading">
+            <div><p class="eyebrow">Panel privado · Dueño / Jefe</p><h1 data-page-title>Dashboard</h1><p data-page-description>Revisá el movimiento de la barbería y el estado de la caja.</p></div>
+            <a class="button" href="./transacciones.html#registrar">＋ Registrar Servicio</a>
+          </div>
+          <div class="alert" data-alert hidden role="status"></div>
+
+          <section class="period-control card" aria-label="Período del resumen">
+            <div><p class="eyebrow">Período de consulta</p><h2>¿Qué rango querés revisar?</h2><p class="field-hint" id="period-range"></p></div>
+            <div class="field"><label for="period-filter">Filtrar por</label><select id="period-filter"><option value="today">Hoy (Día)</option><option value="week">Esta Semana</option><option value="month">Este Mes</option></select></div>
+          </section>
+
+          <section id="dashboard-view" class="dashboard-view" data-dashboard-view="dashboard">
+            <section class="welcome-card" aria-label="Guía rápida">
+              <div class="welcome-card__icon" aria-hidden="true">✦</div>
+              <div><p class="eyebrow">Dueño / Jefe</p><h2>Tené la caja y el equipo bajo control.</h2><p>Registrá cada servicio, revisá cuánto le corresponde a cada barbero y mantené las finanzas al día.</p></div>
+            </section>
+            <section class="grid grid--five" aria-label="Resumen financiero de la barbería">
+              <article class="card statistic-card" data-tilt><p class="metric-label">Cortes Realizados</p><p class="metric-value" id="today-cuts">0</p></article>
+              <article class="card statistic-card" data-tilt><p class="metric-label">Ingresos Totales (₡)</p><p class="metric-value" id="income-total">—</p></article>
+              <article class="card statistic-card" data-tilt><p class="metric-label">Pendiente por Pagar a Barberos (₡)</p><p class="metric-value" id="pay-pending-total">—</p></article>
+              <article class="card statistic-card" data-tilt><p class="metric-label">Ya Pagado a Barberos (₡)</p><p class="metric-value" id="pay-paid-total">—</p></article>
+              <article class="card statistic-card" data-tilt><p class="metric-label">Ganancia Neta del Dueño (₡)</p><p class="metric-value" id="net-total">—</p></article>
+            </section>
+            <section class="grid grid--two dashboard-shortcuts">
+              <article class="card"><h2>Atenciones de hoy</h2><p>Apuntá el servicio que te dicta cada barbero y el precio se calcula desde tu catálogo.</p><a class="button button--secondary" href="./transacciones.html#registrar">Ir a caja</a></article>
+              <article class="card"><h2>Servicios y precios</h2><p>Mantené actualizado el catálogo que usás al registrar atenciones.</p><a class="button button--secondary" href="./mantenimientoServicios.html">Administrar servicios</a></article>
+            </section>
+          </section>
+
+          <section id="finance-view" class="card dashboard-view" data-dashboard-view="finanzas" hidden>
+            <p class="eyebrow">Ingresos, egresos y distribución</p>
+            <h2>Finanzas y Ganancias</h2>
+            <p class="field-hint">El reporte usa el mismo período seleccionado arriba y muestra los montos en CRC.</p>
+            <div class="toolbar">
+              <button class="button" id="generate-report" type="button">Ver cierre financiero</button>
+              <button class="button button--secondary" id="download-report" type="button" disabled>Descargar PDF en CRC</button>
+            </div>
+            <div id="report-results"></div>
+          </section>
+
+          <section id="payments-view" class="card dashboard-view" data-dashboard-view="pagos" hidden>
+            <p class="eyebrow">Planilla acumulada</p>
+            <h2>Pagos a Barberos</h2>
+            <p class="field-hint">Cada cuenta suma automáticamente todo el historial completado. Al pagar, se liquidan en un solo clic todas las atenciones pendientes de ese barbero.</p>
+            <div class="barber-cards" id="dashboard-barber-cards"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caja | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+  </head>
+  <body>
+    <div class="private-app">
+      <header class="admin-topbar">
+        <button class="hamburger-button" id="sidebar-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="topbar-brand" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a>
+        <div class="topbar-actions"><span class="topbar-user" data-user-name></span><button class="topbar-logout" data-logout type="button">Cerrar sesión</button></div>
+      </header>
+
+      <aside class="sidebar" id="admin-sidebar" aria-hidden="true">
+        <div class="sidebar-heading"><a class="brand brand--light" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a><button class="sidebar-close" data-sidebar-close type="button" aria-label="Cerrar menú">×</button></div>
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <span class="sidebar-label">Mis módulos</span>
+          <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="./transacciones.html#registrar">Registrar Servicio</a>
+          <a class="sidebar-link" href="./transacciones.html#historial">Historial de Servicios</a>
+          <a class="sidebar-link" href="./dashboard.html#finanzas">Finanzas y Ganancias</a>
+          <a class="sidebar-link" href="./dashboard.html#pagos">Pagos a Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoServicios.html">Servicios y Precios</a>
+          <span class="sidebar-label">Módulos del equipo</span>
+          <a class="sidebar-link" href="./mantenimientoBarberos%20(2).html">Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoMateriales%20(2).html">Materiales</a>
+          <a class="sidebar-link" href="./mantenimientoProveedores%20(3).html">Proveedores</a>
+          <a class="sidebar-link" href="./perfil%20(3).html">Perfil</a>
+          <a class="sidebar-link" href="./about%20(3).html">Acerca de</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><img data-user-photo alt="" hidden /><span class="sidebar-avatar" data-user-initial hidden aria-hidden="true"></span><span data-user-name></span><small>Dueño / Jefe</small></div></div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+      <main class="admin-content">
+        <div class="page-shell">
+          <div class="page-heading">
+            <div><p class="eyebrow">Caja de la barbería</p><h1 data-page-title>Registrar Servicio</h1><p data-page-description>Apuntá en segundos el trabajo que te dicta cada barbero.</p></div>
+          </div>
+          <div class="alert" data-alert hidden role="status"></div>
+
+          <section id="register-view" class="card" data-cash-view="registrar">
+            <div class="tab-list" role="tablist" aria-label="Tipo de movimiento">
+              <button class="tab-button is-active" id="attendance-tab" type="button" role="tab" aria-selected="true" aria-controls="attendance-panel" data-tab="attendance">✂️ Registrar Servicio</button>
+              <button class="tab-button" id="expense-tab" type="button" role="tab" aria-selected="false" aria-controls="expense-panel" data-tab="expense">📦 Compra de Insumos (Egreso)</button>
+            </div>
+
+            <section id="attendance-panel" class="tab-panel" role="tabpanel" aria-labelledby="attendance-tab">
+              <h2>Registrar servicio realizado</h2>
+              <p class="field-hint">Elegí un barbero registrado o escribí su nombre mientras se completa el módulo de empleados.</p>
+              <form id="transaction-form" class="form-grid">
+                <div class="field">
+                  <label for="barber-name">1. Barbero que atendió</label>
+                  <input id="barber-name" name="barberoNombre" list="barber-suggestions" autocomplete="off" placeholder="Elegí o escribí un nombre" required />
+                  <datalist id="barber-suggestions"></datalist>
+                  <small id="barber-empty" class="field-hint" hidden>No hay barberos activos cargados. Podés escribir el nombre manualmente.</small>
+                </div>
+                <input id="barber-id" name="barberoId" type="hidden" />
+                <div class="field">
+                  <label for="primary-service">2. Elegir servicio o combo</label>
+                  <select id="primary-service" required><option value="">Elegí un servicio</option></select>
+                </div>
+                <fieldset class="field field--wide service-picker">
+                  <legend>¿También hizo otro servicio?</legend>
+                  <div id="additional-services" class="service-options"></div>
+                  <p id="service-empty" class="empty-state" hidden>No hay servicios activos. Agregá o publicá servicios en Servicios y Precios.</p>
+                </fieldset>
+                <div class="field">
+                  <label for="attendance-price">Precio cobrado (₡)</label>
+                  <input id="attendance-price" name="monto" type="number" min="0.01" step="0.01" required />
+                  <small class="field-hint">Se completa con el precio publicado; editá solo si aplicaste un descuento.</small>
+                </div>
+                <div class="field">
+                  <label for="commission-rate">Comisión del barbero (%)</label>
+                  <input id="commission-rate" name="porcentajeComision" type="number" min="0" max="100" step="1" value="50" required />
+                  <small id="commission-hint" class="field-hint">Se carga desde su ficha; si el nombre es manual, confirmá el porcentaje.</small>
+                </div>
+                <div class="field">
+                  <label for="transaction-date">Día y hora del servicio</label>
+                  <input id="transaction-date" name="fecha" type="datetime-local" required />
+                </div>
+                <div id="combo-summary" class="commission-preview field--wide" hidden>
+                  <p><span>Servicio / combo</span><strong id="combo-details">—</strong></p>
+                  <p><span>Precio cobrado</span><strong id="combo-total">₡0</strong></p>
+                  <p><span>Paga del Barbero</span><strong id="combo-pay">₡0</strong></p>
+                  <p><span>Ganancia del Dueño</span><strong id="combo-gain">₡0</strong></p>
+                </div>
+                <button class="button button--large field--wide" type="submit">Registrar Servicio</button>
+              </form>
+            </section>
+
+            <section id="expense-panel" class="tab-panel" role="tabpanel" aria-labelledby="expense-tab" hidden>
+              <h2>Registrar compra de insumos</h2>
+              <p class="field-hint">Anotá la compra o el consumo. Si elegís un material, también actualizamos sus existencias.</p>
+              <form id="expense-form" class="form-grid">
+                <div class="field field--wide"><label for="expense-concept">¿Qué se compró o se usó?</label><input id="expense-concept" name="concepto" required /></div>
+                <div class="field"><label for="expense-amount">Monto (₡)</label><input id="expense-amount" name="monto" type="number" min="0.01" step="0.01" required /></div>
+                <div class="field"><label for="expense-quantity">Cantidad de insumos</label><input id="expense-quantity" name="cantidad" type="number" min="0.01" step="0.01" value="1" required /></div>
+                <div class="field field--wide"><label for="expense-material">Material del inventario (opcional)</label><select id="expense-material" name="materialId"><option value="">No actualizar inventario</option></select></div>
+                <div class="field field--wide">
+                  <label for="expense-stock-movement">Movimiento de existencias</label>
+                  <select id="expense-stock-movement" name="movimientoStock"><option value="">No cambiar existencias</option><option value="entrada">Entró una compra</option><option value="salida">Se consumió o se vendió</option></select>
+                  <small class="field-hint">Si elegís un material, indicá si entró o salió del inventario.</small>
+                </div>
+                <button class="button button--large field--wide" type="submit">Registrar compra de insumos</button>
+              </form>
+            </section>
+          </section>
+
+          <section id="history-view" class="card" data-cash-view="historial" hidden>
+            <p class="eyebrow">Atenciones guardadas</p>
+            <h2>Historial de Servicios</h2>
+            <p class="field-hint">Filtrá por barbero y período; los totales se actualizan automáticamente. La fecha exacta opcional se combina con esos filtros.</p>
+            <div class="history-filters">
+              <div class="field"><label for="history-barber-filter">Barbero</label><select id="history-barber-filter"><option value="">Todos los barberos</option></select></div>
+              <div class="field"><label for="history-period-filter">Período</label><select id="history-period-filter"><option value="today">Hoy</option><option value="week">Esta semana</option><option value="month">Este mes</option><option value="all">Todos</option></select></div>
+              <div class="field"><label for="history-date-filter">Fecha exacta (opcional)</label><input id="history-date-filter" type="date" /></div>
+              <button class="button button--secondary" id="clear-history-filters" type="button">Quitar filtros</button>
+            </div>
+            <div class="history-totals" id="history-totals" aria-live="polite"></div>
+            <div class="table-wrap" id="today-history"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./transacciones.js"></script>
+  </body>
+</html>
