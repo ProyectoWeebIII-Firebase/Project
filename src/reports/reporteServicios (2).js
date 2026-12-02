@@ -4,11 +4,13 @@ import {
 import {
   listarBarberos
 } from "../services/barberosService (2).js";
+import { obtenerServicios } from "../../services/serviciosService.js";
 import { crearPdf } from "./pdfGenerator (2).js";
 
 /**
  * Reporte de catálogo de servicios y desempeño por barbero
  * Exportación a PDF
+ * Integra servicios del Integrante 1 con barberos del Integrante 2
  */
 
 export class ReporteServicios {
@@ -18,11 +20,10 @@ export class ReporteServicios {
   }
 
   /**
-   * Carga servicios y barberos desde Firestore
-   * Nota: Los servicios vienen del Integrante 1, los barberos del Integrante 2
+   * Carga servicios (Integrante 1) y barberos (Integrante 2) desde Firestore
    */
-  async cargarDatos(serviciosExternos = []) {
-    this.servicios = serviciosExternos;
+  async cargarDatos() {
+    this.servicios = await obtenerServicios();
     this.barberos = await listarBarberos();
     return { servicios: this.servicios, barberos: this.barberos };
   }

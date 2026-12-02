@@ -1,4 +1,4 @@
-import { collection, getDocs } from "firebase/firestore";
+import { getDocs, collection } from "firebase/firestore";
 import { db } from "../config/firebase.js";
 import { protegerPagina, mostrarMensaje } from "../guards/authGuard.js";
 import { logout } from "../services/authService.js";
@@ -8,6 +8,8 @@ import {
   obtenerTransacciones,
   registrarTransaccion
 } from "../services/transaccionesService.js";
+import { listarMateriales } from "../services/materialesService (2).js";
+import { listarBarberos } from "../services/barberosService (2).js";
 import {
   escaparHtml as escapeHtml,
   fechaClaveCR,
@@ -270,12 +272,13 @@ function activarPestana(nombre) {
 }
 
 async function cargarDatos() {
-  const [serviceSnapshot, employeeSnapshot, materialSnapshot, transactions] = await Promise.all([
+  const [serviceSnapshot, transactions] = await Promise.all([
     getDocs(collection(db, "servicios")),
-    getDocs(collection(db, "barberos")),
-    getDocs(collection(db, "materiales")),
     obtenerTransacciones()
   ]);
+  const barberos = await listarBarberos();
+  const materiales = await listarMateriales();
+  const materialSnapshot = { docs: materiales.map((m) => ({ id: m.id, data: () => m })) };
   services = serviceSnapshot.docs
     .map((item) => ({ id: item.id, ...item.data() }))
     .filter((service) => service.estado === "activo")

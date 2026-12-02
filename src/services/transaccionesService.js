@@ -13,6 +13,7 @@ import {
 } from "firebase/firestore";
 import { auth, db } from "../config/firebase.js";
 import { fechaClaveCR, normalizarNombreBarbero } from "../utils/formatters.js";
+import { actualizarStock as actualizarStockMaterial } from "./materialesService (2).js";
 
 const transaccionesRef = collection(db, "transacciones");
 const estadosValidos = new Set(["completada", "pendiente", "anulada"]);
@@ -465,4 +466,12 @@ export async function calcularResumenFinanciero(filtros = {}) {
     pagaBarberosPendiente,
     gananciaNeta: totalIngresos - totalEgresos - totalPagaBarberos
   };
+}
+
+/**
+ * Actualiza el stock de un material usando el servicio de materiales (Integrante 2).
+ * Se puede usar desde la caja (Parte 1) para ajustar existencias fuera de una transacción.
+ */
+export async function actualizarStockMaterial(idMaterial, nuevoStock) {
+  return actualizarStockMaterial(idMaterial, nuevoStock);
 }
