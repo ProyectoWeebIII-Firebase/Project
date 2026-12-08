@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proveedores | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+  </head>
+  <body>
+    <div class="private-app">
+      <header class="admin-topbar">
+        <button class="hamburger-button" id="sidebar-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="topbar-brand" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a>
+        <div class="topbar-actions"><span class="topbar-user" data-user-name></span><button class="topbar-logout" data-logout type="button">Cerrar sesión</button></div>
+      </header>
+
+      <aside class="sidebar" id="admin-sidebar" aria-hidden="true">
+        <div class="sidebar-heading"><a class="brand brand--light" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a><button class="sidebar-close" data-sidebar-close type="button" aria-label="Cerrar menú">×</button></div>
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <span class="sidebar-label">Mis módulos</span>
+          <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="./transacciones.html#registrar">Registrar Servicio</a>
+          <a class="sidebar-link" href="./transacciones.html#historial">Historial de Servicios</a>
+          <a class="sidebar-link" href="./dashboard.html#finanzas">Finanzas y Ganancias</a>
+          <a class="sidebar-link" href="./dashboard.html#pagos">Pagos a Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoServicios.html">Servicios y Precios</a>
+          <span class="sidebar-label">Módulos del equipo</span>
+          <a class="sidebar-link" href="./mantenimientoBarberos%20(2).html">Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoMateriales%20(2).html">Materiales</a>
+          <a class="sidebar-link is-active" aria-current="page" href="./mantenimientoProveedores.html">Proveedores</a>
+          <a class="sidebar-link" href="./perfil.html">Perfil</a>
+          <a class="sidebar-link" href="./about.html">Acerca de</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><img data-user-photo alt="" hidden /><span class="sidebar-avatar" data-user-initial hidden aria-hidden="true"></span><span data-user-name></span><small>Dueño / Jefe</small></div></div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+      <main class="admin-content">
+        <div class="page-shell">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Abastecimiento e insumos</p>
+              <h1>Proveedores</h1>
+              <p>Administrá tus distribuidores de productos, herramientas y suministros de la barbería.</p>
+            </div>
+            <button class="button button--secondary" id="export-providers-pdf" type="button">Descargar reporte PDF</button>
+          </div>
+          <div class="alert" data-alert hidden role="status"></div>
+
+          <section class="grid grid--three" aria-label="Resumen de proveedores">
+            <article class="card statistic-card" data-tilt><p class="metric-label">Total registrados</p><p class="metric-value" id="providers-total">0</p></article>
+            <article class="card statistic-card" data-tilt><p class="metric-label">Proveedores activos</p><p class="metric-value" id="providers-active">0</p></article>
+            <article class="card statistic-card" data-tilt><p class="metric-label">Proveedores inactivos</p><p class="metric-value" id="providers-inactive">0</p></article>
+          </section>
+
+          <section id="providers-section" class="card" style="margin-top: 20px;">
+            <div class="section-title-row">
+              <div>
+                <p class="eyebrow">Directorio</p>
+                <h2>Registrar o editar proveedor</h2>
+                <p class="field-hint">Los datos se almacenan en la colección <code>proveedores</code> de Cloud Firestore.</p>
+              </div>
+            </div>
+
+            <form id="provider-form" class="form-grid">
+              <input type="hidden" name="id" />
+              <div class="field">
+                <label for="provider-name">Nombre de la empresa / proveedor</label>
+                <input id="provider-name" name="nombre" required placeholder="Ej. Distribuidora Pura Vida" />
+              </div>
+              <div class="field">
+                <label for="provider-contact">Persona de contacto</label>
+                <input id="provider-contact" name="contacto" placeholder="Ej. Carlos Méndez" />
+              </div>
+              <div class="field">
+                <label for="provider-phone">Teléfono</label>
+                <input id="provider-phone" name="telefono" required placeholder="Ej. 8888-0000" />
+              </div>
+              <div class="field">
+                <label for="provider-email">Correo electrónico (opcional)</label>
+                <input id="provider-email" name="correo" type="email" placeholder="ventas@proveedor.cr" />
+              </div>
+              <div class="field">
+                <label for="provider-category">Categoría de suministro</label>
+                <select id="provider-category" name="categoria">
+                  <option value="General">General</option>
+                  <option value="Cuidado Capilar">Cuidado Capilar</option>
+                  <option value="Afeitado">Afeitado</option>
+                  <option value="Limpieza">Limpieza</option>
+                  <option value="Herramienta">Herramienta</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="provider-state">Estado</label>
+                <select id="provider-state" name="estado">
+                  <option value="activo">Activo</option>
+                  <option value="inactivo">Inactivo</option>
+                </select>
+              </div>
+              <div class="field field--wide">
+                <label for="provider-address">Dirección (opcional)</label>
+                <input id="provider-address" name="direccion" placeholder="Cantón, provincia o señas" />
+              </div>
+              <div class="field field--wide">
+                <label for="provider-notes">Notas / condiciones de entrega (opcional)</label>
+                <textarea id="provider-notes" name="notas" placeholder="Días de entrega, métodos de pago o descuentos"></textarea>
+              </div>
+              <div class="form-actions field--wide">
+                <button class="button" type="submit">Guardar proveedor</button>
+                <button class="button button--secondary" id="cancel-edit" type="button" hidden>Cancelar edición</button>
+              </div>
+            </form>
+
+            <details class="catalog-queries">
+              <summary>Consultas de proveedores en Firestore</summary>
+              <div class="catalog-queries__grid">
+                <form id="category-filter" class="form-grid">
+                  <div class="field field--wide">
+                    <label for="category-query">Consultar por categoría</label>
+                    <select id="category-query" name="categoria" required>
+                      <option value="">Elegí una categoría</option>
+                      <option value="General">General</option>
+                      <option value="Cuidado Capilar">Cuidado Capilar</option>
+                      <option value="Afeitado">Afeitado</option>
+                      <option value="Limpieza">Limpieza</option>
+                      <option value="Herramienta">Herramienta</option>
+                    </select>
+                  </div>
+                  <button class="button button--secondary field--wide" type="submit">Consultar por categoría</button>
+                </form>
+
+                <form id="state-filter" class="form-grid">
+                  <div class="field field--wide">
+                    <label for="state-query">Consultar por estado</label>
+                    <select id="state-query" name="estado" required>
+                      <option value="activo">Activos</option>
+                      <option value="inactivo">Inactivos</option>
+                    </select>
+                  </div>
+                  <button class="button button--secondary field--wide" type="submit">Consultar por estado</button>
+                </form>
+              </div>
+              <button id="clear-filter" class="button button--secondary button--small" type="button">Mostrar todos los proveedores</button>
+            </details>
+
+            <div class="table-wrap" id="providers-list" style="margin-top: 20px;"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./mantenimientoProveedores.js"></script>
+  </body>
+</html>

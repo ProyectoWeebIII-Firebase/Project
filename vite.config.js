@@ -12,6 +12,12 @@ export default defineConfig({
           import.meta.dirname,
           "src/pages/mantenimientoServicios.html"
         ),
+        mantenimientoProveedores: resolve(
+          import.meta.dirname,
+          "src/pages/mantenimientoProveedores.html"
+        ),
+        perfil: resolve(import.meta.dirname, "src/pages/perfil.html"),
+        about: resolve(import.meta.dirname, "src/pages/about.html"),
         transacciones: resolve(import.meta.dirname, "src/pages/transacciones.html")
       }
     }

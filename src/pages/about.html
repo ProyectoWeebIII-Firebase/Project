@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acerca de | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+  </head>
+  <body>
+    <div class="private-app">
+      <header class="admin-topbar">
+        <button class="hamburger-button" id="sidebar-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="topbar-brand" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a>
+        <div class="topbar-actions"><span class="topbar-user" data-user-name></span><button class="topbar-logout" data-logout type="button">Cerrar sesión</button></div>
+      </header>
+
+      <aside class="sidebar" id="admin-sidebar" aria-hidden="true">
+        <div class="sidebar-heading"><a class="brand brand--light" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a><button class="sidebar-close" data-sidebar-close type="button" aria-label="Cerrar menú">×</button></div>
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <span class="sidebar-label">Mis módulos</span>
+          <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="./transacciones.html#registrar">Registrar Servicio</a>
+          <a class="sidebar-link" href="./transacciones.html#historial">Historial de Servicios</a>
+          <a class="sidebar-link" href="./dashboard.html#finanzas">Finanzas y Ganancias</a>
+          <a class="sidebar-link" href="./dashboard.html#pagos">Pagos a Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoServicios.html">Servicios y Precios</a>
+          <span class="sidebar-label">Módulos del equipo</span>
+          <a class="sidebar-link" href="./mantenimientoBarberos%20(2).html">Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoMateriales%20(2).html">Materiales</a>
+          <a class="sidebar-link" href="./mantenimientoProveedores.html">Proveedores</a>
+          <a class="sidebar-link" href="./perfil.html">Perfil</a>
+          <a class="sidebar-link is-active" aria-current="page" href="./about.html">Acerca de</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><img data-user-photo alt="" hidden /><span class="sidebar-avatar" data-user-initial hidden aria-hidden="true"></span><span data-user-name></span><small>Dueño / Jefe</small></div></div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+      <main class="admin-content">
+        <div class="page-shell">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Universidad Técnica Nacional · Curso ITI-621</p>
+              <h1>Acerca del Proyecto</h1>
+              <p>Información general del producto final, equipo de desarrollo y arquitectura tecnológica en Google Firebase.</p>
+            </div>
+          </div>
+          <div class="alert" data-alert hidden role="status"></div>
+
+          <section class="welcome-card" aria-label="Descripción del producto">
+            <div class="welcome-card__icon" aria-hidden="true">B</div>
+            <div>
+              <p class="eyebrow">Producto Final · v1.0.0</p>
+              <h2>Panel Administrativo Barbería ITI-621</h2>
+              <p>
+                Aplicación web multipágina en la nube diseñada para administrar la operación diaria de una barbería en Costa Rica:
+                control de acceso administrativo, registro de servicios y combos en colones (₡), cálculo automático de comisiones y
+                liquidación de planilla por barbero, compras de insumos con descuento automático de inventario, alertas de stock bajo
+                en tiempo real, directorios base (Servicios, Barberos, Materiales y Proveedores) y exportación de reportes financieros en PDF.
+              </p>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Equipo de desarrollo">
+            <p class="eyebrow">Autores (orden alfabético)</p>
+            <h2>Equipo de Desarrollo</h2>
+            <div class="grid grid--three">
+              <article class="barber-card" data-tilt>
+                <p class="eyebrow">Autor 1</p>
+                <h3>Cristhian Andrey Bonilla</h3>
+                <p class="metric-label">Ingeniería en Tecnologías de Información · UTN</p>
+              </article>
+              <article class="barber-card" data-tilt>
+                <p class="eyebrow">Autor 2</p>
+                <h3>Isaac Cruz Jiménez</h3>
+                <p class="metric-label">Ingeniería en Tecnologías de Información · UTN</p>
+              </article>
+              <article class="barber-card" data-tilt>
+                <p class="eyebrow">Autor 3</p>
+                <h3>Vernon Fabián Bolaños</h3>
+                <p class="metric-label">Ingeniería en Tecnologías de Información · UTN</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="grid grid--two" style="margin-top: 20px;" aria-label="Tecnologías aplicadas">
+            <article class="card">
+              <p class="eyebrow">Servicios Cloud</p>
+              <h2>Plataforma Google Firebase</h2>
+              <ul class="about-list">
+                <li><strong>Firebase Authentication:</strong> Inicio de sesión y registro con Correo/Contraseña y proveedor Google.</li>
+                <li><strong>Cloud Firestore:</strong> Base de datos NoSQL en tiempo real con reglas de seguridad por rol (<code>usuarios</code>, <code>servicios</code>, <code>barberos</code>, <code>materiales</code>, <code>proveedores</code>, <code>transacciones</code>, <code>notificaciones</code>).</li>
+                <li><strong>Firebase Storage:</strong> Almacenamiento de fotografías de perfil bajo <code>/usuarios/{uid}</code> con validación de tipo y tamaño.</li>
+                <li><strong>Firebase Hosting:</strong> Publicación y despliegue continuo de la aplicación web compilada.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <p class="eyebrow">Frontend y Herramientas</p>
+              <h2>Stack Tecnológico</h2>
+              <ul class="about-list">
+                <li><strong>Interfaz Web:</strong> HTML5 semántico, CSS3 moderno con variables y JavaScript ES Modules.</li>
+                <li><strong>Empaquetador:</strong> Vite 6 para desarrollo local y compilación optimizada multipágina.</li>
+                <li><strong>Reportes PDF:</strong> <code>jsPDF</code> y <code>jsPDF-AutoTable</code> con tipografía Roboto para exportación financiera y de inventarios.</li>
+                <li><strong>Control de Versiones y Documentación:</strong> Git / GitHub y diagramas de secuencia UML en Mermaid.</li>
+              </ul>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./about.js"></script>
+  </body>
+</html>
