@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil y Notificaciones | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+  </head>
+  <body>
+    <div class="private-app">
+      <header class="admin-topbar">
+        <button class="hamburger-button" id="sidebar-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="topbar-brand" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a>
+        <div class="topbar-actions"><span class="topbar-user" data-user-name></span><button class="topbar-logout" data-logout type="button">Cerrar sesión</button></div>
+      </header>
+
+      <aside class="sidebar" id="admin-sidebar" aria-hidden="true">
+        <div class="sidebar-heading"><a class="brand brand--light" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a><button class="sidebar-close" data-sidebar-close type="button" aria-label="Cerrar menú">×</button></div>
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <span class="sidebar-label">Mis módulos</span>
+          <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="./transacciones.html#registrar">Registrar Servicio</a>
+          <a class="sidebar-link" href="./transacciones.html#historial">Historial de Servicios</a>
+          <a class="sidebar-link" href="./dashboard.html#finanzas">Finanzas y Ganancias</a>
+          <a class="sidebar-link" href="./dashboard.html#pagos">Pagos a Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoServicios.html">Servicios y Precios</a>
+          <span class="sidebar-label">Módulos del equipo</span>
+          <a class="sidebar-link" href="./mantenimientoBarberos%20(2).html">Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoMateriales%20(2).html">Materiales</a>
+          <a class="sidebar-link" href="./mantenimientoProveedores.html">Proveedores</a>
+          <a class="sidebar-link is-active" aria-current="page" href="./perfil.html">Perfil</a>
+          <a class="sidebar-link" href="./about.html">Acerca de</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><img data-user-photo alt="" hidden /><span class="sidebar-avatar" data-user-initial hidden aria-hidden="true"></span><span data-user-name></span><small>Dueño / Jefe</small></div></div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+      <main class="admin-content">
+        <div class="page-shell">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Cuenta administrativa y alertas</p>
+              <h1>Perfil y Notificaciones</h1>
+              <p>Actualizá tus datos personales, tu foto en Firebase Storage y revisá las alertas del sistema.</p>
+            </div>
+          </div>
+          <div class="alert" data-alert hidden role="status"></div>
+
+          <section class="grid grid--two">
+            <article class="card">
+              <div class="section-title-row">
+                <div>
+                  <p class="eyebrow">Datos en Firestore + Storage</p>
+                  <h2>Mi perfil</h2>
+                  <p class="field-hint">Tu foto se guarda en <code>/usuarios/{uid}</code> de Firebase Storage.</p>
+                </div>
+              </div>
+
+              <div class="profile-summary">
+                <div class="profile-avatar-box">
+                  <img id="profile-preview-photo" alt="Foto de perfil" hidden />
+                  <span id="profile-preview-initial" class="profile-avatar-initial" aria-hidden="true">D</span>
+                </div>
+                <div>
+                  <strong id="profile-summary-name">—</strong>
+                  <p class="metric-label" id="profile-summary-email">—</p>
+                  <span class="badge" id="profile-summary-role">admin</span>
+                </div>
+              </div>
+
+              <form id="profile-form" class="form-grid" style="margin-top: 20px;">
+                <div class="field field--wide">
+                  <label for="profile-photo-file">Foto de perfil (imagen menor a 5 MB)</label>
+                  <input id="profile-photo-file" name="archivo" type="file" accept="image/*" />
+                  <small class="field-hint">Opcional: elegí una imagen JPG, PNG o WebP para reemplazar tu avatar actual.</small>
+                </div>
+                <div class="field">
+                  <label for="profile-name">Nombre completo</label>
+                  <input id="profile-name" name="nombre" required placeholder="Tu nombre" />
+                </div>
+                <div class="field">
+                  <label for="profile-phone">Teléfono</label>
+                  <input id="profile-phone" name="telefono" placeholder="Ej. 8888-0000" />
+                </div>
+                <div class="field field--wide">
+                  <label for="profile-branch">Sede / Sucursal</label>
+                  <input id="profile-branch" name="sucursal" placeholder="Ej. Sede Central Alajuela" />
+                </div>
+                <div class="field field--wide">
+                  <label for="profile-notes">Notas del perfil</label>
+                  <textarea id="profile-notes" name="notas" placeholder="Información administrativa o cargo"></textarea>
+                </div>
+                <div class="form-actions field--wide">
+                  <button class="button" id="save-profile-btn" type="submit">Guardar cambios</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="section-title-row">
+                <div>
+                  <p class="eyebrow">Colección notificaciones</p>
+                  <h2>Centro de notificaciones <span class="badge" id="notifications-unread-badge">0 sin leer</span></h2>
+                  <p class="field-hint">Alertas automáticas de stock bajo al registrar egresos y avisos del sistema.</p>
+                </div>
+              </div>
+
+              <div class="toolbar" style="margin-top: 0; margin-bottom: 16px;">
+                <select id="notifications-filter" aria-label="Filtrar notificaciones" class="button button--secondary button--small">
+                  <option value="all">Todas las notificaciones</option>
+                  <option value="unread">Solo sin leer</option>
+                </select>
+                <button class="button button--secondary button--small" id="mark-all-read" type="button">Marcar todas como leídas</button>
+              </div>
+
+              <details class="catalog-queries" style="margin-top: 0; margin-bottom: 16px; padding-top: 0; border-top: 0;">
+                <summary>Registrar aviso manual</summary>
+                <form id="notice-form" class="form-grid" style="margin-top: 12px;">
+                  <div class="field field--wide">
+                    <label for="notice-title">Título del aviso</label>
+                    <input id="notice-title" name="titulo" required placeholder="Ej. Revisión de inventario" />
+                  </div>
+                  <div class="field field--wide">
+                    <label for="notice-message">Mensaje</label>
+                    <input id="notice-message" name="mensaje" required placeholder="Detalle del recordatorio o alerta" />
+                  </div>
+                  <button class="button button--secondary button--small field--wide" type="submit">Crear notificación</button>
+                </form>
+              </details>
+
+              <div id="notifications-list" class="notifications-list"></div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./perfil.js"></script>
+  </body>
+</html>
