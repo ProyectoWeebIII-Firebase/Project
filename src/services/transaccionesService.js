@@ -472,6 +472,6 @@ export async function calcularResumenFinanciero(filtros = {}) {
  * Actualiza el stock de un material usando el servicio de materiales (Integrante 2).
  * Se puede usar desde la caja (Parte 1) para ajustar existencias fuera de una transacción.
  */
-export async function actualizarStockMaterial(idMaterial, nuevoStock) {
+export async function actualizarStockDesdeCaja(idMaterial, nuevoStock) {
   return actualizarStockMaterial(idMaterial, nuevoStock);
 }

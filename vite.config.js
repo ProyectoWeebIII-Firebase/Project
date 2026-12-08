@@ -18,7 +18,15 @@ export default defineConfig({
         ),
         perfil: resolve(import.meta.dirname, "src/pages/perfil.html"),
         about: resolve(import.meta.dirname, "src/pages/about.html"),
-        transacciones: resolve(import.meta.dirname, "src/pages/transacciones.html")
+        transacciones: resolve(import.meta.dirname, "src/pages/transacciones.html"),
+        mantenimientoMateriales: resolve(
+          import.meta.dirname,
+          "src/pages/mantenimientoMateriales (2).html"
+        ),
+        mantenimientoBarberos: resolve(
+          import.meta.dirname,
+          "src/pages/mantenimientoBarberos (2).html"
+        )
       }
     }
   }

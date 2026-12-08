@@ -283,8 +283,7 @@ async function cargarDatos() {
     .map((item) => ({ id: item.id, ...item.data() }))
     .filter((service) => service.estado === "activo")
     .sort((a, b) => String(a.nombre || "").localeCompare(String(b.nombre || ""), "es"));
-  barberos = employeeSnapshot.docs
-    .map((item) => ({ id: item.id, ...item.data() }))
+  barberos = barberos
     .filter(barberoActivo)
     .filter((barbero) => String(barbero.nombre || barbero.nombreCompleto || "").trim())
     .map((barbero) => ({
