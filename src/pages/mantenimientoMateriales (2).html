@@ -1,29 +1,51 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mantenimiento de Materiales - Panel Barbería</title>
-  <link rel="stylesheet" href="../../styles/main (2).css">
-  <script type="module" src="../services/materialesService (2).js"></script>
-  <script type="module" src="../reports/reporteMateriales (2).js"></script>
-</head>
-<body>
-  <div class="layout">
-    <aside class="sidebar">
-      <h2>Barbería Panel</h2>
-      <nav>
-        <a href="#" class="active">Materiales</a>
-        <a href="#">Barberos</a>
-        <a href="#">Servicios</a>
-        <a href="#">Transacciones</a>
-      </nav>
-    </aside>
-
-    <main class="contenido">
-      <header>
-        <h1>Mantenimiento de Materiales e Insumos</h1>
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materiales | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+    <link rel="stylesheet" href="../styles/main (2).css" />
+    <script type="module" src="../services/materialesService (2).js"></script>
+    <script type="module" src="../reports/reporteMateriales (2).js"></script>
+  </head>
+  <body>
+    <div class="private-app">
+      <header class="admin-topbar">
+        <button class="hamburger-button" id="sidebar-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="topbar-brand" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a>
+        <div class="topbar-actions"><span class="topbar-user" data-user-name></span><button class="topbar-logout" data-logout type="button">Cerrar sesión</button></div>
       </header>
+
+      <aside class="sidebar" id="admin-sidebar" aria-hidden="true">
+        <div class="sidebar-heading"><a class="brand brand--light" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a><button class="sidebar-close" data-sidebar-close type="button" aria-label="Cerrar menú">×</button></div>
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <span class="sidebar-label">Mis módulos</span>
+          <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="./transacciones.html#registrar">Registrar Servicio</a>
+          <a class="sidebar-link" href="./transacciones.html#historial">Historial de Servicios</a>
+          <a class="sidebar-link" href="./dashboard.html#finanzas">Finanzas y Ganancias</a>
+          <a class="sidebar-link" href="./dashboard.html#pagos">Pagos a Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoServicios.html">Servicios y Precios</a>
+          <span class="sidebar-label">Módulos del equipo</span>
+          <a class="sidebar-link" href="./mantenimientoBarberos%20(2).html">Barberos</a>
+          <a class="sidebar-link is-active" aria-current="page" href="./mantenimientoMateriales%20(2).html">Materiales</a>
+          <a class="sidebar-link" href="./mantenimientoProveedores.html">Proveedores</a>
+          <a class="sidebar-link" href="./perfil.html">Perfil</a>
+          <a class="sidebar-link" href="./about.html">Acerca de</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><img data-user-photo alt="" hidden /><span class="sidebar-avatar" data-user-initial hidden aria-hidden="true"></span><span data-user-name></span><small>Dueño / Jefe</small></div></div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+      <main class="admin-content">
+        <div class="page-shell">
+          <div class="page-heading">
+            <div><p class="eyebrow">Inventario e insumos</p><h1>Mantenimiento de Materiales e Insumos</h1><p data-page-description>Controlá existencias, costos y categorías de los materiales de la barbería.</p></div>
+          </div>
+          <div class="alert" data-alert hidden role="status"></div>
 
       <div id="alerta-stock" class="alerta stock-bajo" style="display:none;"></div>
 
@@ -91,6 +113,8 @@
         </div>
         <div id="tabla-materiales"></div>
       </section>
+        </div>
+      </div>
     </main>
   </div>
   <script type="module">
@@ -104,14 +128,21 @@
       actualizarStock
     } from "../services/materialesService (2).js";
     import { ReporteMateriales } from "../reports/reporteMateriales (2).js";
+    import { protegerPagina, inicializarNavegacionPrivada, mostrarMensaje } from "../guards/authGuard.js";
+    import { logout } from "../services/authService.js";
+
+    document.querySelector("[data-logout]").addEventListener("click", logout);
 
     let editandoId = null;
     const reporte = new ReporteMateriales();
 
-    document.addEventListener("DOMContentLoaded", async () => {
+    async function iniciar() {
+      const session = await protegerPagina();
+      if (!session) return;
+      inicializarNavegacionPrivada();
       await cargarMateriales();
       suscribirAlertas();
-    });
+    }
 
     async function cargarMateriales() {
       try {
@@ -120,7 +151,7 @@
         actualizarContadores();
       } catch (error) {
         console.error("Error cargando materiales:", error);
-        alert("Error al cargar los materiales");
+        mostrarMensaje(document.querySelector("[data-alert]"), "Error al cargar los materiales");
       }
     }
 
@@ -165,9 +196,10 @@
         }
         e.target.reset();
         await cargarMateriales();
+        mostrarMensaje(document.querySelector("[data-alert]"), "Material guardado correctamente", "success");
       } catch (error) {
         console.error("Error guardando:", error);
-        alert("Error al guardar el material");
+        mostrarMensaje(document.querySelector("[data-alert]"), "Error al guardar el material");
       }
     });
 
@@ -190,8 +222,9 @@
       try {
         await eliminarMaterial(id);
         await cargarMateriales();
+        mostrarMensaje(document.querySelector("[data-alert]"), "Material eliminado", "success");
       } catch (error) {
-        alert("Error al eliminar");
+        mostrarMensaje(document.querySelector("[data-alert]"), "Error al eliminar");
       }
     };
 
@@ -202,7 +235,7 @@
           await actualizarStock(id, nuevo);
           await cargarMateriales();
         } catch (error) {
-          alert("Error al actualizar stock");
+          mostrarMensaje(document.querySelector("[data-alert]"), "Error al actualizar stock");
         }
       }
     };
@@ -217,6 +250,8 @@
       document.getElementById("form-material").reset();
       document.getElementById("btn-guardar").textContent = "Guardar Material";
     });
+
+    iniciar().catch((error) => mostrarMensaje(document.querySelector("[data-alert]"), error));
   </script>
 </body>
 </html>

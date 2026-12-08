@@ -1,102 +1,132 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mantenimiento de Barberos - Panel Barbería</title>
-  <link rel="stylesheet" href="../../styles/main (2).css">
-  <script type="module" src="../services/barberosService (2).js"></script>
-</head>
-<body>
-  <div class="layout">
-    <aside class="sidebar">
-      <h2>Barbería Panel</h2>
-      <nav>
-        <a href="#">Materiales</a>
-        <a href="#" class="active">Barberos</a>
-        <a href="#">Servicios</a>
-        <a href="#">Transacciones</a>
-      </nav>
-    </aside>
-
-    <main class="contenido">
-      <header>
-        <h1>Mantenimiento de Barberos / Personal</h1>
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barberos | Barbería ITI-621</title>
+    <link rel="stylesheet" href="../styles/integrante1.css" />
+    <link rel="stylesheet" href="../styles/main (2).css" />
+    <script type="module" src="../services/barberosService (2).js"></script>
+  </head>
+  <body>
+    <div class="private-app">
+      <header class="admin-topbar">
+        <button class="hamburger-button" id="sidebar-toggle" type="button" aria-label="Abrir menú" aria-controls="admin-sidebar" aria-expanded="false">
+          <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="topbar-brand" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a>
+        <div class="topbar-actions"><span class="topbar-user" data-user-name></span><button class="topbar-logout" data-logout type="button">Cerrar sesión</button></div>
       </header>
 
-      <div class="resumen">
-        <div class="tarjeta">
-          <span class="numero" id="contador-total">0</span>
-          <span class="label">Total Barberos</span>
-        </div>
-        <div class="tarjeta">
-          <span class="numero" id="contador-activos">0</span>
-          <span class="label">Activos</span>
+      <aside class="sidebar" id="admin-sidebar" aria-hidden="true">
+        <div class="sidebar-heading"><a class="brand brand--light" href="./dashboard.html"><span class="brand-mark">B</span><span>BARBERÍA <strong>ITI-621</strong></span></a><button class="sidebar-close" data-sidebar-close type="button" aria-label="Cerrar menú">×</button></div>
+        <nav class="sidebar-nav" aria-label="Navegación principal">
+          <span class="sidebar-label">Mis módulos</span>
+          <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+          <a class="sidebar-link" href="./transacciones.html#registrar">Registrar Servicio</a>
+          <a class="sidebar-link" href="./transacciones.html#historial">Historial de Servicios</a>
+          <a class="sidebar-link" href="./dashboard.html#finanzas">Finanzas y Ganancias</a>
+          <a class="sidebar-link" href="./dashboard.html#pagos">Pagos a Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoServicios.html">Servicios y Precios</a>
+          <span class="sidebar-label">Módulos del equipo</span>
+          <a class="sidebar-link is-active" aria-current="page" href="./mantenimientoBarberos%20(2).html">Barberos</a>
+          <a class="sidebar-link" href="./mantenimientoMateriales%20(2).html">Materiales</a>
+          <a class="sidebar-link" href="./mantenimientoProveedores.html">Proveedores</a>
+          <a class="sidebar-link" href="./perfil.html">Perfil</a>
+          <a class="sidebar-link" href="./about.html">Acerca de</a>
+        </nav>
+        <div class="sidebar-footer"><div class="sidebar-user"><img data-user-photo alt="" hidden /><span class="sidebar-avatar" data-user-initial hidden aria-hidden="true"></span><span data-user-name></span><small>Dueño / Jefe</small></div></div>
+      </aside>
+      <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
+
+      <main class="admin-content">
+        <div class="page-shell">
+          <div class="page-heading">
+            <div><p class="eyebrow">Personal y comisiones</p><h1>Mantenimiento de Barberos / Personal</h1><p data-page-description>Registrá empleados, sus porcentajes de comisión y su estado activo/inactivo.</p></div>
+          </div>
+          <div class="alert" data-alert hidden role="status"></div>
+
+          <div class="resumen">
+            <div class="tarjeta">
+              <span class="numero" id="contador-total">0</span>
+              <span class="label">Total Barberos</span>
+            </div>
+            <div class="tarjeta">
+              <span class="numero" id="contador-activos">0</span>
+              <span class="label">Activos</span>
+            </div>
+          </div>
+
+          <section class="formulario">
+            <h3>Registro de Barbero</h3>
+            <form id="form-barbero">
+              <div class="campo">
+                <label>Nombre</label>
+                <input type="text" id="nombre" required>
+              </div>
+              <div class="campo">
+                <label>Apellido</label>
+                <input type="text" id="apellido" required>
+              </div>
+              <div class="campo">
+                <label>Teléfono</label>
+                <input type="text" id="telefono">
+              </div>
+              <div class="campo">
+                <label>Correo</label>
+                <input type="email" id="correo">
+              </div>
+              <div class="campo">
+                <label>Comisión (%)</label>
+                <input type="number" id="comision" min="0" max="100" step="0.01" required>
+              </div>
+              <div class="campo">
+                <label>Estado</label>
+                <select id="estado">
+                  <option value="Activo">Activo</option>
+                  <option value="Inactivo">Inactivo</option>
+                </select>
+              </div>
+              <div class="acciones">
+                <button type="submit" id="btn-guardar">Guardar Barbero</button>
+                <button type="button" id="btn-cancelar">Cancelar</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="tabla-container">
+            <div class="tabla-header">
+              <h3>Lista de Barberos</h3>
+            </div>
+            <div id="tabla-barberos"></div>
+          </section>
         </div>
       </div>
+    </div>
+    <script type="module">
+      import {
+        crearBarbero,
+        obtenerBarbero,
+        actualizarBarbero,
+        eliminarBarbero,
+        listarBarberos,
+        suscribirBarberosActivos,
+        actualizarComision
+      } from "../services/barberosService (2).js";
+      import { protegerPagina, inicializarNavegacionPrivada, mostrarMensaje } from "../guards/authGuard.js";
+      import { logout } from "../services/authService.js";
 
-      <section class="formulario">
-        <h3>Registro de Barbero</h3>
-        <form id="form-barbero">
-          <div class="campo">
-            <label>Nombre</label>
-            <input type="text" id="nombre" required>
-          </div>
-          <div class="campo">
-            <label>Apellido</label>
-            <input type="text" id="apellido" required>
-          </div>
-          <div class="campo">
-            <label>Teléfono</label>
-            <input type="text" id="telefono">
-          </div>
-          <div class="campo">
-            <label>Correo</label>
-            <input type="email" id="correo">
-          </div>
-          <div class="campo">
-            <label>Comisión (%)</label>
-            <input type="number" id="comision" min="0" max="100" step="0.01" required>
-          </div>
-          <div class="campo">
-            <label>Estado</label>
-            <select id="estado">
-              <option value="Activo">Activo</option>
-              <option value="Inactivo">Inactivo</option>
-            </select>
-          </div>
-          <div class="acciones">
-            <button type="submit" id="btn-guardar">Guardar Barbero</button>
-            <button type="button" id="btn-cancelar">Cancelar</button>
-          </div>
-        </form>
-      </section>
+      document.querySelector("[data-logout]").addEventListener("click", logout);
 
-      <section class="tabla-container">
-        <div class="tabla-header">
-          <h3>Lista de Barberos</h3>
-        </div>
-        <div id="tabla-barberos"></div>
-      </section>
-    </main>
-  </div>
-  <script type="module">
-    import {
-      crearBarbero,
-      obtenerBarbero,
-      actualizarBarbero,
-      eliminarBarbero,
-      listarBarberos,
-      suscribirBarberosActivos,
-      actualizarComision
-    } from "../services/barberosService (2).js";
+      let editandoId = null;
 
-    let editandoId = null;
-
-    document.addEventListener("DOMContentLoaded", async () => {
-      await cargarBarberos();
-      suscribirActivos();
-    });
+      async function iniciar() {
+        const session = await protegerPagina();
+        if (!session) return;
+        inicializarNavegacionPrivada();
+        await cargarBarberos();
+        suscribirActivos();
+      }
 
     async function cargarBarberos() {
       try {
@@ -106,7 +136,7 @@
         document.getElementById("contador-activos").textContent = barberos.filter(b => b.estado === "Activo").length;
       } catch (error) {
         console.error("Error cargando barberos:", error);
-        alert("Error al cargar los barberos");
+          mostrarMensaje(document.querySelector("[data-alert]"), "Error al cargar los barberos");
       }
     }
 
@@ -178,9 +208,10 @@
         }
         e.target.reset();
         await cargarBarberos();
+          mostrarMensaje(document.querySelector("[data-alert]"), "Barbero guardado correctamente", "success");
       } catch (error) {
         console.error("Error guardando:", error);
-        alert("Error al guardar el barbero");
+        mostrarMensaje(document.querySelector("[data-alert]"), "Error al guardar el barbero");
       }
     });
 
@@ -202,8 +233,9 @@
       try {
         await eliminarBarbero(id);
         await cargarBarberos();
+        mostrarMensaje(document.querySelector("[data-alert]"), "Barbero eliminado", "success");
       } catch (error) {
-        alert("Error al eliminar");
+        mostrarMensaje(document.querySelector("[data-alert]"), "Error al eliminar");
       }
     };
 
@@ -212,6 +244,8 @@
       document.getElementById("form-barbero").reset();
       document.getElementById("btn-guardar").textContent = "Guardar Barbero";
     });
+
+    iniciar().catch((error) => mostrarMensaje(document.querySelector("[data-alert]"), error));
   </script>
 </body>
 </html>
